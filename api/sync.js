@@ -51,11 +51,26 @@ function isAuthed(req) {
 
 function formatRemarkForHapp(rawRemark, protocol = "", countryCounters = {}) {
   let remark = (rawRemark || "").trim();
-  const lower = remark.toLowerCase();
+  let lower = remark.toLowerCase();
 
-  // Исключаем t.me/rjsxrd и cyberportal
-  if (lower.includes("t.me/rjsxrd") || lower.includes("cyberportal")) {
+  // Исключаем cyberportal
+  if (lower.includes("cyberportal")) {
     return null;
+  }
+
+  // Вырезаем t.me/rjsxrd из названия, а пустые/рекламные строки без названия пропускаем
+  if (/t\.me\/rjsxrd/i.test(remark)) {
+    remark = remark
+      .replace(/(?:https?:\/\/)?t\.me\/rjsxrd(?:\/[^\s)\]|,]*)?/gi, "")
+      .replace(/\(\s*\)|\[\s*\]/g, "")
+      .replace(/\s*[|•·]\s*(?=[|•·])/g, "")
+      .replace(/^\s*[|\-–—•·:\/,]+\s*|\s*[|\-–—•·:\/,]+\s*$/g, "")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+    if (!remark || (!/[\p{L}\p{N}]/u.test(remark) && !/([\uD83C][\uDDE6-\uDDFF]){2}/.test(remark))) {
+      return null;
+    }
+    lower = remark.toLowerCase();
   }
 
   // Если уже сформировано
@@ -664,13 +679,13 @@ export default async function handler(req, res) {
         upstreamItems = parseVlessLinks(decodedSub);
       }
 
-      // Исключаем из основного источника записи с упоминанием t.me/rjsxrd и cyberportal
+      // Исключаем из основного источника записи с упоминанием cyberportal
       upstreamItems = upstreamItems.filter((up) => {
         const remarkStr = up.remark || "";
         const rawUrl = up.url || "";
         let decodedUrl = rawUrl;
         try { decodedUrl = decodeURIComponent(rawUrl); } catch {}
-        return !/t\.me\/rjsxrd|cyberportal/i.test(`${remarkStr} ${rawUrl} ${decodedUrl}`);
+        return !/cyberportal/i.test(`${remarkStr} ${rawUrl} ${decodedUrl}`);
       });
 
       // Fetch backup source if provided
