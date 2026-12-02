@@ -51,6 +51,9 @@ function isAuthed(req) {
 
 function formatRemarkForHapp(rawRemark, protocol = "", countryCounters = {}) {
   let remark = (rawRemark || "").trim();
+  try {
+    if (/%[0-9A-Fa-f]{2}/.test(remark)) remark = decodeURIComponent(remark).trim();
+  } catch {}
   let lower = remark.toLowerCase();
 
   // Исключаем cyberportal
@@ -58,12 +61,13 @@ function formatRemarkForHapp(rawRemark, protocol = "", countryCounters = {}) {
     return null;
   }
 
-  // Вырезаем t.me/rjsxrd из названия, а пустые/рекламные строки без названия пропускаем
-  if (/t\.me\/rjsxrd/i.test(remark)) {
+  // Вырезаем t.me/rjsxrd и @rjsxrd из названия, а пустые/рекламные строки без названия пропускаем
+  if (/(?:t\.me\/|@)?rjsxrd/i.test(remark)) {
     remark = remark
-      .replace(/(?:https?:\/\/)?t\.me\/rjsxrd(?:\/[^\s)\]|,]*)?/gi, "")
+      .replace(/(?:https?:\/\/)?(?:t\.me\/|@)rjsxrd(?:\/[^\s)\]|,]*)?/gi, "")
+      .replace(/\brjsxrd\b/gi, "")
       .replace(/\(\s*\)|\[\s*\]/g, "")
-      .replace(/\s*[|•·]\s*(?=[|•·])/g, "")
+      .replace(/([|•·])(?:\s*[|•·])+/g, "$1")
       .replace(/^\s*[|\-–—•·:\/,]+\s*|\s*[|\-–—•·:\/,]+\s*$/g, "")
       .replace(/\s{2,}/g, " ")
       .trim();
@@ -71,6 +75,27 @@ function formatRemarkForHapp(rawRemark, protocol = "", countryCounters = {}) {
       return null;
     }
     lower = remark.toLowerCase();
+  }
+
+  // Исключаем серверы с иероглифами / арабской вязью и др. (например, 斯联邦_120215244)
+  if (/[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF\uAC00-\uD7AF\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF\u0590-\u05FF\u0E00-\u0E7F]/.test(remark)) {
+    return null;
+  }
+
+  // Исключаем рекламные серверы, Telegram-каналы, ботов и чужие ссылки (например, Бесплатный VPN tg:VLESSFORU)
+  if (
+    /t\.me\/|telegram|телеграм|телега|vlessforu|бесплатн|free\s*vpn|freevpn|vpn\s*free|канал|channel|подписк|subscribe|купить|реклам|промо|promo|скидк|раздач|поддержк|support|инструкц|https?:\/\//i.test(remark) ||
+    /(?:^|[\s|•·(\[\-:,])(?:tg|тг)(?:[\s:@\/\-]|$)/i.test(remark) ||
+    /@[a-z0-9_]{3,}/i.test(remark) ||
+    /(?:^|[\s_\-|•·(\[])(?:bot|бот)(?:$|[\s_\-|•·)\]])|_bot\b/i.test(remark) ||
+    /\b(?:www\.)?[a-z0-9-]{2,}\.(?:ru|com|net|org|me|xyz|io|store|shop|pro|site|top|vip|cc|su|pw|gg|info|biz|club|online|space|fun|cloud|app|dev|link|click)\b/i.test(remark)
+  ) {
+    return null;
+  }
+
+  // Исключаем пустые/чисто цифровые мусорные названия без букв и флагов
+  if (/^[\d_\-\s.#|•·:\/,]+$/.test(remark)) {
+    return null;
   }
 
   // Если уже сформировано
@@ -217,6 +242,11 @@ function formatRemarkForHapp(rawRemark, protocol = "", countryCounters = {}) {
       return `${flag} ${rest}${numSuffix}${grpcSuffix}${hysteriaSuffix}`.trim();
     }
     return `${flag} ⚡ ${rest}${numSuffix}${grpcSuffix}${hysteriaSuffix}`.trim();
+  }
+
+  // Исключаем нераспознанные технические ID-названия вида xxx_120215244
+  if (/_\d{5,}|^\d{5,}/.test(remark)) {
+    return null;
   }
 
   return `🌐 ⚡ ${remark}${hysteriaSuffix}`.trim();
