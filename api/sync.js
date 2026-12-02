@@ -53,6 +53,11 @@ function formatRemarkForHapp(rawRemark, protocol = "", countryCounters = {}) {
   let remark = (rawRemark || "").trim();
   const lower = remark.toLowerCase();
 
+  // Исключаем t.me/rjsxrd и cyberportal
+  if (lower.includes("t.me/rjsxrd") || lower.includes("cyberportal")) {
+    return null;
+  }
+
   // Если уже сформировано
   if (remark.includes("Обход белых списков")) {
     return remark;
@@ -598,7 +603,7 @@ export default async function handler(req, res) {
   if (req.method === "POST" && action === "fetch") {
     try {
       const { upstreamUrl, backupUrl, customHeaders } = req.body || {};
-      const targetUrl = (upstreamUrl || "").trim() || "https://sub.medoed.store/4hokxg5sBXqNRXnL";
+      const targetUrl = (upstreamUrl || "").trim() || "https://raw.githubusercontent.com/whoahaow/rjsxrd/refs/heads/main/githubmirror/bypass/bypass-all.txt";
       const targetBackupUrl = (backupUrl !== undefined ? backupUrl : "https://raw.githubusercontent.com/whoahaow/rjsxrd/refs/heads/main/githubmirror/bypass/bypass-all.txt").trim();
 
       const headers = {
@@ -658,6 +663,15 @@ export default async function handler(req, res) {
 
         upstreamItems = parseVlessLinks(decodedSub);
       }
+
+      // Исключаем из основного источника записи с упоминанием t.me/rjsxrd и cyberportal
+      upstreamItems = upstreamItems.filter((up) => {
+        const remarkStr = up.remark || "";
+        const rawUrl = up.url || "";
+        let decodedUrl = rawUrl;
+        try { decodedUrl = decodeURIComponent(rawUrl); } catch {}
+        return !/t\.me\/rjsxrd|cyberportal/i.test(`${remarkStr} ${rawUrl} ${decodedUrl}`);
+      });
 
       // Fetch backup source if provided
       let backupItems = [];
@@ -1224,10 +1238,10 @@ export default async function handler(req, res) {
   <div class="source-box" style="display: flex; flex-direction: column; gap: 16px;">
     <div>
       <div class="source-label" style="margin-bottom: 8px;">
-        <span style="font-weight: 700; color: #fff;">Основной источник (Medoed):</span>
+        <span style="font-weight: 700; color: #fff;">Основной источник:</span>
         <span style="color: var(--text-muted); font-size: 11px;">Happ Client Emulation + HWID Bypass</span>
       </div>
-      <input type="text" id="upstreamUrl" class="source-input" style="width: 100%; box-sizing: border-box;" value="https://sub.medoed.store/4hokxg5sBXqNRXnL" placeholder="https://sub.medoed.store/key">
+      <input type="text" id="upstreamUrl" class="source-input" style="width: 100%; box-sizing: border-box;" value="https://raw.githubusercontent.com/whoahaow/rjsxrd/refs/heads/main/githubmirror/bypass/bypass-all.txt" placeholder="https://raw.githubusercontent.com/.../bypass-all.txt">
     </div>
 
     <div>
