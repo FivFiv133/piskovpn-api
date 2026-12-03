@@ -93,9 +93,41 @@ function formatRemarkForHapp(rawRemark, protocol = "", countryCounters = {}) {
     return null;
   }
 
-  // Исключаем пустые/чисто цифровые мусорные названия без букв и флагов
+  // Исключаем пустые/чисто цифровые мусорные названия без букв и флагов (до очистки брендов)
   if (/^[\d_\-\s.#|•·:\/,]+$/.test(remark)) {
     return null;
+  }
+
+  // Стираем упоминания сторонних VPN (AetrisVPN и др.), РосТуннель и Anycast-IP из названия
+  let brandStripped = false;
+  const brandPatterns = [
+    /aetris(?:[\s\-_]*vpn)?/gi,
+    /рос[\s\-_]*туннел[а-яё]*/gi,
+    /ros[\s\-_]*tunnel[a-z]*/gi,
+    /anycast(?:[\s\-_]*ip)?/gi,
+    /(?<![a-zа-яё0-9])[a-zа-яё0-9_-]*vpn(?![a-zа-яё0-9])/gi,
+  ];
+  for (const re of brandPatterns) {
+    const next = remark.replace(re, "");
+    if (next !== remark) {
+      brandStripped = true;
+      remark = next;
+    }
+  }
+  if (brandStripped) {
+    remark = remark
+      .replace(/\(\s*\)|\[\s*\]/g, "")
+      .replace(/\(\s+/g, "(")
+      .replace(/\s+\)/g, ")")
+      .replace(/([|•·])(?:\s*[|•·])+/g, "$1")
+      .replace(/^\s*[|\-–—•·:\/,]+\s*|\s*[|\-–—•·:\/,]+\s*$/g, "")
+      .replace(/^[⚡🌐\s]+(?=([\uD83C][\uDDE6-\uDDFF]){2})/, "")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+    if (/^\([^()]+\)$/.test(remark)) {
+      remark = remark.slice(1, -1).trim();
+    }
+    lower = remark.toLowerCase();
   }
 
   // Если уже сформировано
@@ -225,7 +257,23 @@ function formatRemarkForHapp(rawRemark, protocol = "", countryCounters = {}) {
       .replace(/⚡?\s*grpc/gi, "")
       .replace(/[·•\-–—]?\s*hysteria\s*2?/gi, "")
       .replace(/(?:#|№|\[|\s|-)\s*\d+\s*\]?\s*$/i, "")
+      .replace(/^\s*[|\-–—•·:\/,]+\s*|\s*[|\-–—•·:\/,]+\s*$/g, "")
       .trim();
+
+    if (!rest) {
+      const flagFallbackNames = {
+        "🇩🇪": "Германия", "🇫🇷": "Франция", "🇳🇱": "Нидерланды", "🇪🇪": "Эстония",
+        "🇵🇱": "Польша", "🇫🇮": "Финляндия", "🇬🇧": "Великобритания", "🇺🇸": "США",
+        "🇳🇴": "Норвегия", "🇸🇪": "Швеция", "🇯🇵": "Япония", "🇹🇷": "Турция",
+        "🇰🇿": "Казахстан", "🇷🇺": "Москва", "🇨🇭": "Швейцария", "🇪🇸": "Испания",
+        "🇮🇹": "Италия", "🇸🇬": "Сингапур", "🇱🇹": "Литва", "🇧🇬": "Болгария",
+        "🇨🇿": "Чехия", "🇷🇸": "Сербия", "🇦🇹": "Австрия", "🇧🇪": "Бельгия",
+        "🇨🇦": "Канада", "🇩🇰": "Дания", "🇭🇰": "Гонконг", "🇭🇺": "Венгрия",
+        "🇮🇪": "Ирландия", "🇱🇻": "Латвия", "🇲🇩": "Молдова", "🇵🇹": "Португалия",
+        "🇷🇴": "Румыния", "🇸🇰": "Словакия", "🇺🇦": "Украина", "🇦🇪": "ОАЭ",
+      };
+      rest = flagFallbackNames[flag] || "Сервер";
+    }
 
     const countKey = `${flag}_${rest}_${isGrpc ? "grpc" : ""}_${isHysteria ? "hy2" : ""}`;
     let numSuffix = "";
@@ -242,6 +290,29 @@ function formatRemarkForHapp(rawRemark, protocol = "", countryCounters = {}) {
       return `${flag} ${rest}${numSuffix}${grpcSuffix}${hysteriaSuffix}`.trim();
     }
     return `${flag} ⚡ ${rest}${numSuffix}${grpcSuffix}${hysteriaSuffix}`.trim();
+  }
+
+  // Если после стирания названия VPN/Anycast-IP не осталось имени страны — выдаём чистое имя Сервер
+  if (brandStripped) {
+    const cleanedRest = remark
+      .replace(/⚡?\s*grpc/gi, "")
+      .replace(/[·•\-–—]?\s*hysteria\s*2?/gi, "")
+      .replace(/(?:#|№|\[)?\s*\d+\s*\]?/g, "")
+      .replace(/[🌐⚡🛡️🔄|\-–—•·:\/,\s]/g, "")
+      .trim();
+    if (!cleanedRest) {
+      const countKey = `🌐_Сервер_${isGrpc ? "grpc" : ""}_${isHysteria ? "hy2" : ""}`;
+      let numSuffix = "";
+      if (explicitNum) {
+        countryCounters[countKey] = Math.max(countryCounters[countKey] || 0, explicitNum);
+        numSuffix = ` [${explicitNum}]`;
+      } else {
+        countryCounters[countKey] = (countryCounters[countKey] || 0) + 1;
+        const currentCount = countryCounters[countKey];
+        numSuffix = currentCount > 1 ? ` [${currentCount}]` : "";
+      }
+      return `🌐 ⚡ Сервер${numSuffix}${grpcSuffix}${hysteriaSuffix}`.trim();
+    }
   }
 
   // Исключаем нераспознанные технические ID-названия вида xxx_120215244
