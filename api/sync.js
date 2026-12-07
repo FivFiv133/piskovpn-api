@@ -146,9 +146,9 @@ function formatRemarkForHapp(rawRemark, protocol = "", countryCounters = {}) {
   const isHysteria = /hysteria|hy2/i.test(remark) || /hysteria/i.test(protocol);
   const hysteriaSuffix = isHysteria ? " (Hysteria 2)" : "";
 
-  // Автовыбор / Авто-выбор
-  if (lower.includes("fastest") || lower.includes("автовыбор") || lower.includes("авто-выбор") || (lower.includes("🇪🇺") && lower.includes("авто"))) {
-    return "🇪🇺 🔄 Авто-выбор";
+  // Исключаем Автовыбор / Авто-выбор полностью
+  if (lower.includes("fastest") || lower.includes("автовыбор") || lower.includes("авто-выбор") || lower.includes("авто выбор") || (lower.includes("🇪🇺") && lower.includes("авто"))) {
+    return null;
   }
 
   // Игровой сервер (обычно Hysteria 2)
@@ -182,11 +182,12 @@ function formatRemarkForHapp(rawRemark, protocol = "", countryCounters = {}) {
     return flag + " 🛡️ Обход белых списков" + namePart + hysteriaSuffix;
   }
 
-  // Белые списки: сохраняем номер #1, #2, #3
+  // Белые списки: нумеруем в формате [1], [2], [3]...
   if (lower.includes("белые списки") || lower.includes("белый список")) {
-    const numMatch = remark.match(/(?:#|№|\[)?(\d+)(?:\])?\s*$/);
-    const num = numMatch ? ` #${numMatch[1]}` : "";
-    return `🇷🇺 ⚡ Белые списки${num}`;
+    const countKey = `🇷🇺_Белые списки_${isHysteria ? "hy2" : ""}`;
+    countryCounters[countKey] = (countryCounters[countKey] || 0) + 1;
+    const currentCount = countryCounters[countKey];
+    return `🇷🇺 ⚡ Белые списки [${currentCount}]${hysteriaSuffix}`;
   }
 
   // Только Torrent
