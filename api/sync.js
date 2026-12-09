@@ -209,6 +209,8 @@ function formatRemarkForHapp(rawRemark, protocol = "", countryCounters = {}) {
 
   const isGrpc = /grpc/i.test(remark);
   const grpcSuffix = isGrpc ? " (gRPC)" : "";
+  const isLte = /(?:^|[^a-zа-яё])lte(?:$|[^a-zа-яё])/i.test(remark);
+  const lteSuffix = isLte ? " (LTE)" : "";
 
   // Словарь стран (английские и русские названия)
   const countries = [
@@ -235,7 +237,7 @@ function formatRemarkForHapp(rawRemark, protocol = "", countryCounters = {}) {
 
   for (const c of countries) {
     if (c.match.some((m) => lower.includes(m))) {
-      const countKey = `${c.flag}_${c.name}_${isGrpc ? "grpc" : ""}_${isHysteria ? "hy2" : ""}`;
+      const countKey = `${c.flag}_${c.name}_${isLte ? "lte" : ""}_${isGrpc ? "grpc" : ""}_${isHysteria ? "hy2" : ""}`;
       let numSuffix = "";
       if (explicitNum) {
         countryCounters[countKey] = Math.max(countryCounters[countKey] || 0, explicitNum);
@@ -245,7 +247,7 @@ function formatRemarkForHapp(rawRemark, protocol = "", countryCounters = {}) {
         const currentCount = countryCounters[countKey];
         numSuffix = currentCount > 1 ? ` [${currentCount}]` : "";
       }
-      return `${c.flag} ⚡ ${c.name}${numSuffix}${grpcSuffix}${hysteriaSuffix}`;
+      return `${c.flag} ⚡ ${c.name}${numSuffix}${lteSuffix}${grpcSuffix}${hysteriaSuffix}`;
     }
   }
 
@@ -388,12 +390,26 @@ function formatBackupRemark(originalRemark, countryCounters) {
   return `${flag} 🛡️ Резервный обход (${countryName} #${num})`;
 }
 
-function getServerPriority(remark) {
+function hasLteMention(remark, item = null) {
+  const parts = [
+    remark,
+    item?.remark,
+    item?.address,
+    item?.params?.sni,
+    item?.params?.host,
+    item?.params?.path,
+    item?.params?.serviceName,
+  ].filter(Boolean);
+  if (!parts.length) return false;
+  return /(?:^|[^a-zа-яё])lte(?:$|[^a-zа-яё])/i.test(parts.join(" "));
+}
+
+function getServerPriority(remark, item = null) {
   const lower = (remark || "").toLowerCase();
   if (lower.includes("резервный обход")) return 10;
   if (lower.includes("обход") || (lower.includes("🛡️") && !lower.includes("резервный"))) return 0;
   if (lower.includes("авто-выбор") || lower.includes("автовыбор") || lower.includes("🔄")) return 1;
-  if (lower.includes("белые списки") || lower.includes("белый список")) return 2;
+  if (lower.includes("белые списки") || lower.includes("белый список") || hasLteMention(remark, item)) return 2;
   return 3;
 }
 
@@ -824,8 +840,8 @@ export default async function handler(req, res) {
         .filter(Boolean);
 
       processedMain.sort((a, b) => {
-        const pa = getServerPriority(a.formattedRemark);
-        const pb = getServerPriority(b.formattedRemark);
+        const pa = getServerPriority(a.formattedRemark, a);
+        const pb = getServerPriority(b.formattedRemark, b);
         if (pa !== pb) return pa - pb;
         return 0;
       });
