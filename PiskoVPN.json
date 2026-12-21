@@ -14968,15 +14968,15 @@
     "outbounds": [
       {
         "tag": "proxy",
-        "protocol": "vless",
+        "protocol": "ss",
         "settings": {
           "vnext": [
             {
-              "address": "xinnusvpn.duckdns.org",
-              "port": 8443,
+              "address": "68.67.199.9",
+              "port": 19999,
               "users": [
                 {
-                  "id": "c90395e6-2140-47ad-a54d-9b166729d3ef",
+                  "id": "YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0%3D",
                   "encryption": "none",
                   "level": 0
                 }
@@ -14985,19 +14985,8 @@
           ]
         },
         "streamSettings": {
-          "network": "ws",
-          "security": "tls",
-          "tlsSettings": {
-            "allowInsecure": false,
-            "serverName": "xinnusvpn.duckdns.org",
-            "fingerprint": "edge"
-          },
-          "wsSettings": {
-            "path": "/wsnl",
-            "headers": {
-              "Host": "xinnusvpn.duckdns.org"
-            }
-          }
+          "network": "tcp",
+          "security": "none"
         }
       }
     ]
@@ -15011,12 +15000,13 @@
         "settings": {
           "vnext": [
             {
-              "address": "smallyak.com",
-              "port": 2053,
+              "address": "202.50.253.43",
+              "port": 52014,
               "users": [
                 {
-                  "id": "ecf8ecaa-2a11-43ac-93fb-8b02a11f4668",
+                  "id": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
                   "encryption": "none",
+                  "flow": "xtls-rprx-vision",
                   "level": 0
                 }
               ]
@@ -15024,18 +15014,15 @@
           ]
         },
         "streamSettings": {
-          "network": "ws",
-          "security": "tls",
-          "tlsSettings": {
-            "allowInsecure": false,
-            "serverName": "smallyak.com",
-            "fingerprint": "ios"
-          },
-          "wsSettings": {
-            "path": "/api/v2/events",
-            "headers": {
-              "Host": "smallyak.com"
-            }
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "show": false,
+            "publicKey": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+            "fingerprint": "random",
+            "serverName": "cloudflare.com",
+            "shortId": "d4b7e8c1a9f2b3e5",
+            "spiderX": "/"
           }
         }
       }
@@ -15050,7 +15037,7 @@
         "settings": {
           "vnext": [
             {
-              "address": "167.88.63.15",
+              "address": "45.86.49.9",
               "port": 19999,
               "users": [
                 {
@@ -15078,243 +15065,6 @@
         "settings": {
           "vnext": [
             {
-              "address": "185.86.145.118",
-              "port": 443,
-              "users": [
-                {
-                  "id": "ecf8ecaa-2a11-43ac-93fb-8b02a11f4668",
-                  "encryption": "none",
-                  "level": 0
-                }
-              ]
-            }
-          ]
-        },
-        "streamSettings": {
-          "network": "xhttp",
-          "security": "tls",
-          "tlsSettings": {
-            "allowInsecure": false,
-            "serverName": "dearsail.com",
-            "fingerprint": "qq"
-          },
-          "xhttpSettings": {
-            "path": "/api/v1/upload",
-            "host": "dearsail.com",
-            "mode": "auto",
-            "extra": {
-              "host": "",
-              "path": "",
-              "mode": "",
-              "headers": null,
-              "xPaddingBytes": "100-1000",
-              "xPaddingObfsMode": false,
-              "xPaddingKey": "",
-              "xPaddingHeader": "",
-              "xPaddingPlacement": "",
-              "xPaddingMethod": "",
-              "uplinkHTTPMethod": "",
-              "sessionIDPlacement": "",
-              "sessionIDKey": "",
-              "sessionIDTable": "",
-              "sessionIDLength": "0",
-              "seqPlacement": "",
-              "seqKey": "",
-              "uplinkDataPlacement": "",
-              "uplinkDataKey": "",
-              "uplinkChunkSize": "0",
-              "noGRPCHeader": false,
-              "noSSEHeader": false,
-              "scMaxEachPostBytes": "1000000",
-              "scMinPostsIntervalMs": "30",
-              "scMaxBufferedPosts": 0,
-              "scStreamUpServerSecs": "0",
-              "serverMaxHeaderBytes": 0,
-              "xmux": {
-                "maxConcurrency": "16-32",
-                "maxConnections": "0",
-                "cMaxReuseTimes": "64-128",
-                "hMaxRequestTimes": "0",
-                "hMaxReusableSecs": "0",
-                "hKeepAlivePeriod": 0
-              },
-              "downloadSettings": null,
-              "extra": null
-            }
-          }
-        }
-      }
-    ]
-  },
-  {
-    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #6)",
-    "outbounds": [
-      {
-        "tag": "proxy",
-        "protocol": "vless",
-        "settings": {
-          "vnext": [
-            {
-              "address": "slimelk.com",
-              "port": 443,
-              "users": [
-                {
-                  "id": "ecf8ecaa-2a11-43ac-93fb-8b02a11f4668",
-                  "encryption": "none",
-                  "level": 0
-                }
-              ]
-            }
-          ]
-        },
-        "streamSettings": {
-          "network": "xhttp",
-          "security": "tls",
-          "tlsSettings": {
-            "allowInsecure": false,
-            "serverName": "dearsail.com",
-            "fingerprint": "edge"
-          },
-          "xhttpSettings": {
-            "path": "/api/v1/upload",
-            "host": "dearsail.com",
-            "mode": "auto",
-            "extra": {
-              "xmux": {
-                "cMaxReuseTimes": "64-128",
-                "maxConcurrency": "16-32",
-                "maxConnections": 0
-              },
-              "xPaddingBytes": "100-1000",
-              "scMaxEachPostBytes": 1000000,
-              "scMinPostsIntervalMs": 30
-            }
-          }
-        }
-      }
-    ]
-  },
-  {
-    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #7)",
-    "outbounds": [
-      {
-        "tag": "proxy",
-        "protocol": "ss",
-        "settings": {
-          "vnext": [
-            {
-              "address": "47.91.18.202",
-              "port": 5555,
-              "users": [
-                {
-                  "id": "YWVzLTI1Ni1nY206MTIzNDU2",
-                  "encryption": "none",
-                  "level": 0
-                }
-              ]
-            }
-          ]
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none"
-        }
-      }
-    ]
-  },
-  {
-    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #8)",
-    "outbounds": [
-      {
-        "tag": "proxy",
-        "protocol": "ss",
-        "settings": {
-          "vnext": [
-            {
-              "address": "47.74.49.154",
-              "port": 5555,
-              "users": [
-                {
-                  "id": "YWVzLTI1Ni1nY206MTIzNDU2",
-                  "encryption": "none",
-                  "level": 0
-                }
-              ]
-            }
-          ]
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none"
-        }
-      }
-    ]
-  },
-  {
-    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #9)",
-    "outbounds": [
-      {
-        "tag": "proxy",
-        "protocol": "ss",
-        "settings": {
-          "vnext": [
-            {
-              "address": "47.91.15.175",
-              "port": 5555,
-              "users": [
-                {
-                  "id": "YWVzLTI1Ni1nY206MTIzNDU2",
-                  "encryption": "none",
-                  "level": 0
-                }
-              ]
-            }
-          ]
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none"
-        }
-      }
-    ]
-  },
-  {
-    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #10)",
-    "outbounds": [
-      {
-        "tag": "proxy",
-        "protocol": "ss",
-        "settings": {
-          "vnext": [
-            {
-              "address": "47.74.40.243",
-              "port": 5555,
-              "users": [
-                {
-                  "id": "YWVzLTI1Ni1nY206MTIzNDU2",
-                  "encryption": "none",
-                  "level": 0
-                }
-              ]
-            }
-          ]
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none"
-        }
-      }
-    ]
-  },
-  {
-    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #11)",
-    "outbounds": [
-      {
-        "tag": "proxy",
-        "protocol": "vless",
-        "settings": {
-          "vnext": [
-            {
               "address": "xinnusvpn.duckdns.org",
               "port": 8443,
               "users": [
@@ -15333,7 +15083,7 @@
           "tlsSettings": {
             "allowInsecure": false,
             "serverName": "xinnusvpn.duckdns.org",
-            "fingerprint": "firefox"
+            "fingerprint": "chrome"
           },
           "wsSettings": {
             "path": "/wsnl",
@@ -15346,7 +15096,44 @@
     ]
   },
   {
-    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #12)",
+    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #6)",
+    "outbounds": [
+      {
+        "tag": "proxy",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "68.67.199.43",
+              "port": 52014,
+              "users": [
+                {
+                  "id": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision",
+                  "level": 0
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "show": false,
+            "publicKey": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+            "fingerprint": "firefox",
+            "serverName": "cloudflare.com",
+            "shortId": "d4b7e8c1a9f2b3e5",
+            "spiderX": "/"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #7)",
     "outbounds": [
       {
         "tag": "proxy",
@@ -15384,7 +15171,72 @@
     ]
   },
   {
-    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #13)",
+    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #8)",
+    "outbounds": [
+      {
+        "tag": "proxy",
+        "protocol": "ss",
+        "settings": {
+          "vnext": [
+            {
+              "address": "8.216.7.248",
+              "port": 5555,
+              "users": [
+                {
+                  "id": "YWVzLTI1Ni1nY206MTIzNDU2",
+                  "encryption": "none",
+                  "level": 0
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "none"
+        }
+      }
+    ]
+  },
+  {
+    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #9)",
+    "outbounds": [
+      {
+        "tag": "proxy",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "cdn-usa.peregrine-sub.net",
+              "port": 25323,
+              "users": [
+                {
+                  "id": "53a44f0c-a480-4042-802c-92e796ed77c9",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision",
+                  "level": 0
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "show": false,
+            "publicKey": "MV2M8Vs3Gkznnm9OZXaPzkqU04IgY6j-a6bJBTy6Hl4",
+            "fingerprint": "chrome",
+            "serverName": "cdn-usa.peregrine-sub.net",
+            "shortId": "9b4f3c3936a17085",
+            "spiderX": "/"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #10)",
     "outbounds": [
       {
         "tag": "proxy",
@@ -15424,19 +15276,19 @@
     ]
   },
   {
-    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #14)",
+    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #11)",
     "outbounds": [
       {
         "tag": "proxy",
-        "protocol": "vless",
+        "protocol": "ss",
         "settings": {
           "vnext": [
             {
-              "address": "84.75.64.160",
-              "port": 443,
+              "address": "47.91.15.175",
+              "port": 5555,
               "users": [
                 {
-                  "id": "1921f41b-3860-4a73-93c1-2d89e7b44b0b",
+                  "id": "YWVzLTI1Ni1nY206MTIzNDU2",
                   "encryption": "none",
                   "level": 0
                 }
@@ -15446,57 +15298,13 @@
         },
         "streamSettings": {
           "network": "tcp",
-          "security": "reality",
-          "realitySettings": {
-            "show": false,
-            "publicKey": "9e1s10bsHZ6Vj7yNyMOvwi0M-94A8REhBIOke_zJFRY",
-            "fingerprint": "firefox",
-            "serverName": "55661dt.nl9.hopnode.icu",
-            "shortId": "e1fe01eaac657173",
-            "spiderX": "/"
-          }
+          "security": "none"
         }
       }
     ]
   },
   {
-    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #15)",
-    "outbounds": [
-      {
-        "tag": "proxy",
-        "protocol": "vless",
-        "settings": {
-          "vnext": [
-            {
-              "address": "79.182.72.116",
-              "port": 443,
-              "users": [
-                {
-                  "id": "66f5b7f5-061a-4d6d-bef2-49c91a6ce4c2",
-                  "encryption": "none",
-                  "level": 0
-                }
-              ]
-            }
-          ]
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "reality",
-          "realitySettings": {
-            "show": false,
-            "publicKey": "udbCmKnlykY2WcKxqubtj6zQ-KqYFxWzrEGsyouqynQ",
-            "fingerprint": "firefox",
-            "serverName": "4cbbbbt.nl28.hopnode.icu",
-            "shortId": "fa70d1e471ada5da",
-            "spiderX": "/"
-          }
-        }
-      }
-    ]
-  },
-  {
-    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #16)",
+    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #12)",
     "outbounds": [
       {
         "tag": "proxy",
@@ -15519,6 +15327,136 @@
         "streamSettings": {
           "network": "tcp",
           "security": "none"
+        }
+      }
+    ]
+  },
+  {
+    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #13)",
+    "outbounds": [
+      {
+        "tag": "proxy",
+        "protocol": "ss",
+        "settings": {
+          "vnext": [
+            {
+              "address": "8.209.249.205",
+              "port": 5555,
+              "users": [
+                {
+                  "id": "YWVzLTI1Ni1nY206MTIzNDU2",
+                  "encryption": "none",
+                  "level": 0
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "none"
+        }
+      }
+    ]
+  },
+  {
+    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #14)",
+    "outbounds": [
+      {
+        "tag": "proxy",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "cdn-usa.peregrine-sub.net",
+              "port": 25323,
+              "users": [
+                {
+                  "id": "53a44f0c-a480-4042-802c-92e796ed77c9",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision",
+                  "level": 0
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "show": false,
+            "publicKey": "MV2M8Vs3Gkznnm9OZXaPzkqU04IgY6j-a6bJBTy6Hl4",
+            "fingerprint": "edge",
+            "serverName": "cdn-usa.peregrine-sub.net",
+            "shortId": "9b4f3c3936a17085",
+            "spiderX": "/"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #15)",
+    "outbounds": [
+      {
+        "tag": "proxy",
+        "protocol": "ss",
+        "settings": {
+          "vnext": [
+            {
+              "address": "47.91.15.111",
+              "port": 5555,
+              "users": [
+                {
+                  "id": "YWVzLTI1Ni1nY206MTIzNDU2",
+                  "encryption": "none",
+                  "level": 0
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "none"
+        }
+      }
+    ]
+  },
+  {
+    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #16)",
+    "outbounds": [
+      {
+        "tag": "proxy",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "33999at.de22.hopnode.icu",
+              "port": 443,
+              "users": [
+                {
+                  "id": "55bd4521-3f45-4749-9855-6f37d0140984",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision",
+                  "level": 0
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "show": false,
+            "publicKey": "HTvcrX7gBbvxwZ_0Ok-P8fB_3tYJI_AxdnLi6qzpW2Q",
+            "fingerprint": "chrome",
+            "serverName": "33999at.de22.hopnode.icu",
+            "shortId": "217d9020b82aa769",
+            "spiderX": "/"
+          }
         }
       }
     ]
