@@ -736,7 +736,7 @@ export default async function handler(req, res) {
   if (req.method === "POST" && action === "fetch") {
     try {
       const { upstreamUrl, backupUrl, customHeaders } = req.body || {};
-      const targetUrl = (upstreamUrl || "").trim() || "https://sub.mamba-res.com/sub/qupGkht9aTScCA3b";
+      const targetUrl = (upstreamUrl || "").trim() || "https://sub.soyuz-18.com/vTHcY41p8wBCFokU";
       const targetBackupUrl = (backupUrl !== undefined ? backupUrl : "https://raw.githubusercontent.com/whoahaow/rjsxrd/refs/heads/main/githubmirror/bypass/bypass-all.txt").trim();
 
       const headers = {
@@ -1374,7 +1374,7 @@ export default async function handler(req, res) {
         <span style="font-weight: 700; color: #fff;">Основной источник:</span>
         <span style="color: var(--text-muted); font-size: 11px;">Happ Client Emulation + HWID Bypass</span>
       </div>
-      <input type="text" id="upstreamUrl" class="source-input" style="width: 100%; box-sizing: border-box;" value="https://sub.mamba-res.com/sub/qupGkht9aTScCA3b" placeholder="https://sale.dripstore.biz/key">
+      <input type="text" id="upstreamUrl" class="source-input" style="width: 100%; box-sizing: border-box;" value="https://sub.soyuz-18.com/vTHcY41p8wBCFokU" placeholder="https://sale.dripstore.biz/key">
     </div>
 
     <div>
