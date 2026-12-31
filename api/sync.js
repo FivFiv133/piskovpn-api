@@ -56,8 +56,8 @@ function formatRemarkForHapp(rawRemark, protocol = "", countryCounters = {}) {
   } catch {}
   let lower = remark.toLowerCase();
 
-  // Исключаем cyberportal
-  if (lower.includes("cyberportal")) {
+  // Исключаем cyberportal и "Ближайший домик"
+  if (lower.includes("cyberportal") || /ближайший[\s\-_]+домик/i.test(remark)) {
     return null;
   }
 
@@ -736,7 +736,7 @@ export default async function handler(req, res) {
   if (req.method === "POST" && action === "fetch") {
     try {
       const { upstreamUrl, backupUrl, customHeaders } = req.body || {};
-      const targetUrl = (upstreamUrl || "").trim() || "https://subs.platinavpn.icu/xS3NK0FtBTg85V3D";
+      const targetUrl = (upstreamUrl || "").trim() || "https://mydomik.online/s/Vn1Gepxb08";
       const targetBackupUrl = (backupUrl !== undefined ? backupUrl : "https://raw.githubusercontent.com/whoahaow/rjsxrd/refs/heads/main/githubmirror/bypass/bypass-all.txt").trim();
 
       const headers = {
@@ -797,13 +797,13 @@ export default async function handler(req, res) {
         upstreamItems = parseVlessLinks(decodedSub);
       }
 
-      // Исключаем из основного источника записи с упоминанием cyberportal
+      // Исключаем из основного источника записи с упоминанием cyberportal и "Ближайший домик"
       upstreamItems = upstreamItems.filter((up) => {
         const remarkStr = up.remark || "";
         const rawUrl = up.url || "";
         let decodedUrl = rawUrl;
         try { decodedUrl = decodeURIComponent(rawUrl); } catch {}
-        return !/cyberportal/i.test(`${remarkStr} ${rawUrl} ${decodedUrl}`);
+        return !/cyberportal|ближайший[\s\-_]+домик/i.test(`${remarkStr} ${rawUrl} ${decodedUrl}`);
       });
 
       // Fetch backup source if provided
@@ -1374,7 +1374,7 @@ export default async function handler(req, res) {
         <span style="font-weight: 700; color: #fff;">Основной источник:</span>
         <span style="color: var(--text-muted); font-size: 11px;">Happ Client Emulation + HWID Bypass</span>
       </div>
-      <input type="text" id="upstreamUrl" class="source-input" style="width: 100%; box-sizing: border-box;" value="https://subs.platinavpn.icu/xS3NK0FtBTg85V3D" placeholder="https://sale.dripstore.biz/key">
+      <input type="text" id="upstreamUrl" class="source-input" style="width: 100%; box-sizing: border-box;" value="https://mydomik.online/s/Vn1Gepxb08" placeholder="https://sale.dripstore.biz/key">
     </div>
 
     <div>
