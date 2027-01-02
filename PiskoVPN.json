@@ -1754,7 +1754,7 @@
         "settings": {
           "vnext": [
             {
-              "address": "64.204.147.207",
+              "address": "95.155.131.54",
               "port": 19999,
               "users": [
                 {
@@ -1782,81 +1782,7 @@
         "settings": {
           "vnext": [
             {
-              "address": "31.77.248.223",
-              "port": 8443,
-              "users": [
-                {
-                  "id": "7f2d908f-9773-42fd-be7d-7c7ccc6682d7",
-                  "encryption": "none",
-                  "level": 0
-                }
-              ]
-            }
-          ]
-        },
-        "streamSettings": {
-          "network": "xhttp",
-          "security": "tls",
-          "tlsSettings": {
-            "allowInsecure": false,
-            "serverName": "fi1.relaysurf.icu",
-            "fingerprint": "chrome"
-          },
-          "xhttpSettings": {
-            "path": "/connect",
-            "host": "fi1.relaysurf.icu",
-            "mode": "packet-up"
-          }
-        }
-      }
-    ]
-  },
-  {
-    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #3)",
-    "outbounds": [
-      {
-        "tag": "proxy",
-        "protocol": "vless",
-        "settings": {
-          "vnext": [
-            {
-              "address": "mirror.embrofree.org",
-              "port": 443,
-              "users": [
-                {
-                  "id": "7ceead54-f62c-4b27-ab6c-45ae860cb8b6",
-                  "encryption": "none",
-                  "level": 0
-                }
-              ]
-            }
-          ]
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "reality",
-          "realitySettings": {
-            "show": false,
-            "publicKey": "Xbd0JeKM6WsUITbELeeCEmQLl-4Sw_A-JQuzDBEco2M",
-            "fingerprint": "chrome",
-            "serverName": "dl-cdn.alpinelinux.org",
-            "shortId": "",
-            "spiderX": "/"
-          }
-        }
-      }
-    ]
-  },
-  {
-    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #4)",
-    "outbounds": [
-      {
-        "tag": "proxy",
-        "protocol": "vless",
-        "settings": {
-          "vnext": [
-            {
-              "address": "67.220.95.227",
+              "address": "64.204.147.232",
               "port": 52014,
               "users": [
                 {
@@ -1879,6 +1805,136 @@
             "serverName": "cloudflare.com",
             "shortId": "d4b7e8c1a9f2b3e5",
             "spiderX": "/"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #3)",
+    "outbounds": [
+      {
+        "tag": "proxy",
+        "protocol": "ss",
+        "settings": {
+          "vnext": [
+            {
+              "address": "173.232.182.162",
+              "port": 19999,
+              "users": [
+                {
+                  "id": "YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0%3D",
+                  "encryption": "none",
+                  "level": 0
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "none"
+        }
+      }
+    ]
+  },
+  {
+    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #4)",
+    "outbounds": [
+      {
+        "tag": "proxy",
+        "protocol": "ss",
+        "settings": {
+          "vnext": [
+            {
+              "address": "76.9.109.45",
+              "port": 19999,
+              "users": [
+                {
+                  "id": "YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0%3D",
+                  "encryption": "none",
+                  "level": 0
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "none"
+        }
+      }
+    ]
+  },
+  {
+    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #5)",
+    "outbounds": [
+      {
+        "tag": "proxy",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "46.8.210.76",
+              "port": 14443,
+              "users": [
+                {
+                  "id": "dcff7fd3-2689-4f21-96a9-98479cf2b1e3",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision",
+                  "level": 0
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "raw",
+          "security": "tls",
+          "tlsSettings": {
+            "allowInsecure": false,
+            "serverName": "gate.quota-ai.net",
+            "fingerprint": "firefox"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "remarks": "🇷🇺 🛡️ Резервный обход (Сервер #6)",
+    "outbounds": [
+      {
+        "tag": "proxy",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "cli3315.de1-hk5.wcloud.su",
+              "port": 8443,
+              "users": [
+                {
+                  "id": "7ceead54-f62c-4b27-ab6c-45ae860cb8b6",
+                  "encryption": "none",
+                  "level": 0
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "grpc",
+          "security": "tls",
+          "tlsSettings": {
+            "allowInsecure": false,
+            "serverName": "cli3315.de1-hk5.wcloud.su",
+            "fingerprint": "firefox",
+            "alpn": [
+              "h2"
+            ]
+          },
+          "grpcSettings": {
+            "serviceName": "grpc",
+            "multiMode": false
           }
         }
       }
